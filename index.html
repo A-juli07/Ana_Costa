@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ana Julia Costa — Portfólio</title>
-<meta name="description" content="Desenvolvedora full stack em Boa Vista, Roraima. Sistemas web, APIs e interfaces — na Defensoria Pública de Roraima e em projetos próprios com a ORBE STUDIO.">
+<meta name="description" content="Desenvolvedora full stack em Boa Vista, Roraima: sistemas web, APIs e interfaces na Defensoria Pública de Roraima e em projetos próprios com a ORBE STUDIO.">
 <meta property="og:title" content="Ana Julia Costa — Portfólio">
 <meta property="og:description" content="Desenvolvedora full stack em Boa Vista, Roraima. Sistemas web, APIs e interfaces.">
 <meta property="og:image" content="media/orbe.jpg">
@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;800&family=Limelight&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: portfólio de premiação — tipografia gigante, movimento contínuo, detalhes de estúdio
@@ -436,6 +437,20 @@ html[data-mode=criativo] #pre .k-pre{display:flex;flex-direction:column;align-it
 .totop:hover{background:var(--ink);color:var(--bg)}
 html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width:1.5px}
 @media(max-width:760px){.totop span{display:none}.totop{padding:0 12px}}
+
+/* revisão: acessibilidade, toque e leitura */
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;font:700 14px 'Inter Tight',sans-serif;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+html[data-mode=criativo] :focus-visible{outline:3px solid #b8261f;outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.totop{visibility:hidden;transition:opacity .35s,translate .35s,visibility 0s linear .35s,background .25s,color .25s}
+.totop.on{visibility:visible;transition-delay:0s}
+.cap:focus-within{opacity:1!important;transform:none!important}
+.modal,.pm{overscroll-behavior:contain}
+.kp-cap p,.krow p{font-size:16px}
 /* v7 · fotos ilustradas */
 #p0 .s1-title{color:#141414}
 #p0 .split{font-size:clamp(40px,8.6vw,140px);background:rgba(239,237,230,.82);padding:.08em .2em 0}
@@ -499,6 +514,7 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
 <div class="grain" aria-hidden="true"></div>
 <div class="cur" id="cur"></div><div class="ring" id="ring"></div>
 
+<a class="skip" href="#topo">Pular para o conteúdo</a>
 <button class="totop" id="totop" aria-label="Voltar ao topo" data-cursor="topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span>Topo</span></button>
 <header class="pad">
   <a class="logo" href="#topo">AJC©</a>
@@ -516,7 +532,6 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
   </div>
   <div class="hero-g">
     <div class="hero-l">
-      <p class="eyebrow"><i></i>Assessora de Tecnologia III · Defensoria Pública de Roraima</p>
       <h1 class="name" aria-label="Ana Julia Costa"><span class="ln" data-split>Ana Julia</span><span class="ln" data-split>Costa</span></h1>
       <p id="sub"></p>
       <div class="cta">
@@ -552,7 +567,7 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
 
 <section class="hs" id="projetos">
   <div class="hs-st">
-    <div class="hs-head pad"><h2>Projetos</h2><p id="hsHint">Continue rolando — os projetos passam de lado.</p></div>
+    <div class="hs-head pad"><h2>Projetos</h2><p id="hsHint">Continue rolando: os projetos passam de lado.</p></div>
     <div class="track pad" id="track"></div>
   </div>
 </section>
@@ -578,7 +593,6 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
 </section>
 
 <section class="ct pad" id="contato">
-  <span class="lab">Contato</span>
   <h2 id="ctTitle">Vamos criar<br>algo juntos?</h2>
   <div class="ct-row">
     <div class="links">
@@ -622,7 +636,7 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
     <div class="kframe"><div class="cam" data-img="mesa" style="--pos:50% 40%"></div><svg class="wsvg" viewBox="0 0 1600 1000" preserveAspectRatio="none"></svg></div>
     <p class="cap ca" style="left:9vw;top:17vh">Na mesa dela, dois monitores e muito código:<br>ela desenvolve <b>sistemas e APIs</b> para o setor público.</p>
     <div class="inset zoom" data-img="code" style="right:8vw;top:16vh;--zp:38% 30%"></div>
-    <div class="cap cb" style="left:9vw;bottom:11vh">APIs REST, <b>integração entre sistemas</b>, login único com Keycloak e contêineres com Docker e Kubernetes, com foco em segurança e boas experiências de uso.</div>
+    <div class="cap cb" style="left:9vw;bottom:11vh">APIs REST, <b>integração entre sistemas</b>, login único com Keycloak e contêineres com Docker e Kubernetes.</div>
   </div></section>
 
   <section class="sc ph" id="p2"><div class="stage">
@@ -638,7 +652,7 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
     <div class="kframe"><div class="cam" data-img="cadeado" style="--pos:50% 50%"></div><svg class="wsvg" viewBox="0 0 1600 1000" preserveAspectRatio="none"></svg></div>
     <p class="cap ca" style="left:9vw;top:17vh">Uma <b>chave</b> para abrir todas as portas.</p>
     <div class="inset zoom" data-img="cadeado" style="right:8vw;top:16vh;--zp:68% 80%"></div>
-    <div class="cap cb" style="left:9vw;bottom:11vh"><b>Login único com Keycloak</b>: o servidor entra no SOLAR com o acesso da instituição. E o <b>Solar++</b>, uma extensão que turbina o sistema.</div>
+    <div class="cap cb" style="left:9vw;bottom:11vh"><b>Login único com Keycloak</b>: o servidor entra no SOLAR com o acesso da instituição. E o <b>Solar++</b>, uma extensão que preenche cadastros de teste com dados fictícios válidos.</div>
   </div></section>
 
   <section class="sc ph" id="p4"><div class="stage">
@@ -690,7 +704,7 @@ html[data-mode=profissional] .totop{bottom:22px;border-radius:999px;border-width
         <a href="https://github.com/A-juli07">GitHub</a>
         <a href="https://orbev3.vercel.app" target="_blank" rel="noopener">ORBE STUDIO</a>
       </div>
-      <p class="credits">Ilustrações feitas a partir de fotos. Mesa de trabalho e fachada da Defensoria: acervo da autora. UFRR: foto de Otávio Coelho. Wikimedia Commons: Monte Roraima, de Ney Teixeira de Freitas Guimarães Filho (CC BY-SA 4.0; a ilustração segue a mesma licença); urna eletrônica, do TSE (domínio público); estátua da Justiça, tela de código, vitrola e cadeado (CC0).</p>
+      <p class="credits">Ilustrações a partir de fotos: acervo da autora (mesa, Defensoria), Otávio Coelho (UFRR), TSE (urna, domínio público), Ney T. F. Guimarães Filho (Monte Roraima, CC BY-SA 4.0, a ilustração segue a mesma licença) e Wikimedia Commons CC0 (demais).</p>
     </div>
   </section>
 
@@ -717,14 +731,14 @@ const img=src=>({type:'img',src});
 const proj=[
   {t:'A nova cara do SOLAR',k:'SOLAR',c:['#1f6b45','#0e3b2a'],ba:{antes:'media/solar-antes.jpg',depois:'media/solar-depois.jpg'},m:img('media/solar-depois.jpg'),
     d:'Modernização do SOLAR, o sistema de atendimento da Defensoria Pública de Roraima, começando pela tela de entrada: visual novo, entrada pelo acesso único da Defensoria e layout que funciona também no celular.',
-    g:[['media/solar-depois.jpg','Tela de entrada — nova'],['media/solar-antes.jpg','Tela de entrada — anterior']],
+    g:[['media/solar-depois.jpg','Tela de entrada nova'],['media/solar-antes.jpg','Tela de entrada anterior']],
     tags:['Redesign','Front-end','Setor público']},
   {t:'Login único com Keycloak',k:'SSO',c:['#d8ebe0','#8fc3a5'],m:img('media/sso-login.jpg'),pos:'center 30%',
     d:'Integração do SOLAR ao Keycloak com tema próprio da Defensoria: o servidor entra com o CPF e a senha da rede, e um vídeo curto apresenta o acesso único no primeiro login.',
     g:[['media/sso-login.jpg','Tela de Acesso Único'],['media/sso-boas-vindas.jpg','Boas-vindas com vídeo explicativo']],
     tags:['Keycloak','SSO','Tema']},
-  {t:'Solar++',k:'S++',c:['#7b2bff','#2b3cff'],
-    d:'Extensão de navegador para quem desenvolve e testa o SOLAR: preenche o cadastro de assistido com dados fictícios válidos — CPF e certidão com dígito verificador e endereço real de Boa Vista.',
+  {t:'Solar++',k:'S++',c:['#14161a','#2b3cff'],
+    d:'Extensão de navegador para quem desenvolve e testa o SOLAR: preenche o cadastro de assistido com dados fictícios válidos (CPF e certidão com dígito verificador e endereço real de Boa Vista).',
     tags:['JavaScript','Extensão','Manifest V3']},
   {t:'Sistema de Eleição v2',k:'✓',c:['#1f6b45','#0e3b2a'],m:img('media/eleicao-lista.jpg'),
     d:'Reescrita do sistema de eleições internas da Defensoria: preparação, zerésima, cédula pelo celular, comprovante com código de autenticação, apuração e telão ao vivo.',
@@ -732,7 +746,7 @@ const proj=[
     tags:['Django','Backend','Web']},
   {t:'Jogos da Defensoria',k:'?!',c:['#1f6b45','#0e3b2a'],m:img('media/jogos-balcao.jpg'),
     d:'Jogos educativos sobre a DPE-RR: o “Balcão da Defensoria”, que simula um plantão de atendimento, e o “Termo da Defensoria”, em que você adivinha palavras do dia a dia jurídico.',
-    g:[['media/jogos-balcao.jpg','Balcão — painel do dia'],['media/jogos-balcao-triagem.jpg','Balcão — triagem e carimbos'],['media/jogos-balcao-entrada.jpg','Balcão — entrada'],['media/jogos-termo.jpg','Termo — tentativas'],['media/jogos-termo-voce-sabia.jpg','Termo — “Você sabia?”']],
+    g:[['media/jogos-balcao.jpg','Balcão: painel do dia'],['media/jogos-balcao-triagem.jpg','Balcão: triagem e carimbos'],['media/jogos-balcao-entrada.jpg','Balcão: entrada'],['media/jogos-termo.jpg','Termo: tentativas'],['media/jogos-termo-voce-sabia.jpg','Termo: “Você sabia?”']],
     tags:['Game design','Web','Educação']},
   {t:'BuzzRiot',k:'♫',c:['#3a0d0d','#c0392b'],m:img('media/buzzriot.jpg'),pos:'left center',
     d:'Recomendação de músicas com banco de grafos: conecta ao Spotify, monta o seu perfil sonoro, cria playlists por “vibe” e mostra a compatibilidade com outras pessoas.',
@@ -752,10 +766,10 @@ const projPro=proj.slice(0,5).concat([
     tags:['Design','Landing pages','Front-end']}
 ]);
 const xp=[
-  ['abr 2026 — hoje','Assessora de Tecnologia III','DPE-RR · Desenvolvimento do SOLAR em Python/Django, evolução e documentação da API REST v2 para o App do Assistido, login único com Keycloak e, em equipe, o novo Sistema de Eleições.'],
-  ['abr 2025 — abr 2026','Estagiária de Desenvolvimento','TRE-RR · Disque Eleitor (atendimento ao cidadão), ADMSAE (administração das eleições no estado) e o sistema de férias dos servidores de TI. Java, Spring Boot, Angular, Oracle e Kubernetes.'],
-  ['set 2023 — jul 2024','Estagiária de Desenvolvimento','DPE-RR · Ferramenta de atendimento do sistema da Defensoria e APIs REST para integração entre sistemas. Python, Django, PostgreSQL, Redis e Docker.'],
-  ['2021 — 2026','Ciência da Computação','UFRR · Concluído. TCC sobre engenharia de prompt e a segurança do código gerado por IA, com análise de vulnerabilidades no OWASP ZAP.']
+  ['abr 2026 – hoje','Assessora de Tecnologia III','DPE-RR · Desenvolvimento do SOLAR em Python/Django, evolução e documentação da API REST v2 para o App do Assistido, login único com Keycloak e, em equipe, o novo Sistema de Eleições.'],
+  ['abr 2025 – abr 2026','Estagiária de Desenvolvimento','TRE-RR · Disque Eleitor (atendimento ao cidadão), ADMSAE (administração das eleições no estado) e o sistema de férias dos servidores de TI. Java, Spring Boot, Angular, Oracle e Kubernetes.'],
+  ['set 2023 – jul 2024','Estagiária de Desenvolvimento','DPE-RR · Ferramenta de atendimento do sistema da Defensoria e APIs REST para integração entre sistemas. Python, Django, PostgreSQL, Redis e Docker.'],
+  ['2021 – 2026','Ciência da Computação','UFRR · Concluído. TCC sobre engenharia de prompt e a segurança do código gerado por IA, com análise de vulnerabilidades no OWASP ZAP.']
 ];
 const skillGroups=[
   ['Linguagens',['Python','Java','JavaScript','PHP','SQL']],
@@ -786,7 +800,7 @@ function bindBA(scope){scope.querySelectorAll('.ba').forEach(b=>{const r=b.query
 document.querySelectorAll('[data-split]').forEach(el=>{
   el.innerHTML=[...el.textContent].map((c,i)=>`<span class="ch" style="transition-delay:${(i*.045).toFixed(3)}s">${c===' '?'&nbsp;':c}</span>`).join('');
 });
-$('#track').innerHTML=projPro.map((p,i)=>`<button class="card" type="button" data-i="${i}" data-cursor="ver"><div class="cover${p.m?' img':''}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${p.m?mediaHTML(p.m,false,p.pos):`<b>${p.k}</b>`}<span class="num">${String(i+1).padStart(2,'0')}</span>${p.g&&p.g.length>1?`<span class="cnt">${p.g.length} telas</span>`:''}</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Ver projeto <i>→</i></span></button>`).join('');
+$('#track').innerHTML=projPro.map((p,i)=>`<button class="card" type="button" data-i="${i}" data-cursor="ver"><div class="cover${p.m?' img':''}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${p.m?mediaHTML(p.m,false,p.pos):`<b>${p.k}</b>`}${p.g&&p.g.length>1?`<span class="cnt">${p.g.length} telas</span>`:''}</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Ver projeto <i>→</i></span></button>`).join('');
 if(innerWidth<=760)$('#hsHint').textContent='Deslize para o lado e toque num projeto para ver as telas.';
 
 /* galeria do modo profissional */
@@ -1185,17 +1199,18 @@ Object.assign(emblem,{
 /* ---------- modal (HQ) ---------- */
 const modal=$('#modal');
 const IMG=n=>['linhas','hach','cor'].map(k=>`url(media/${n}-${k}.webp)`).join(',');
-function showModal(art,t,d,tags){$('#m-c').innerHTML=art;$('#m-t').textContent=t;$('#m-d').textContent=d;$('#m-g').innerHTML=tags.map(x=>`<span>${x}</span>`).join('');modal.hidden=false;$('#m-x').focus()}
+function showModal(art,t,d,tags){modalLast=document.activeElement;$('#m-c').innerHTML=art;$('#m-t').textContent=t;$('#m-d').textContent=d;$('#m-g').innerHTML=tags.map(x=>`<span>${x}</span>`).join('');modal.hidden=false;$('#m-x').focus()}
 const emb=['solar','sso','ext','urna','jogo','disco'];
 function openProj(i){const p=proj[i];showModal(i===0?baHTML(p.ba):emblem[emb[i]](),p.t,p.d,p.tags);if(i===0)bindBA($('#m-c'))}
-const closeModal=()=>{modal.hidden=true};
+let modalLast=null;
+const closeModal=()=>{if(modal.hidden)return;modal.hidden=true;if(modalLast&&modalLast.focus)modalLast.focus({preventScroll:true})};
 $('#m-x').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 /* ---------- HQ: monta as cenas a partir das fotos ilustradas ---------- */
 document.body.insertAdjacentHTML('afterbegin',DEFS);
-document.querySelectorAll('#cri .cam').forEach((c,i)=>{const n=c.dataset.img;c.innerHTML=`<img class="l-cor" src="media/${n}-cor.webp" alt="" ${i?'loading="lazy"':''}><img class="l-hach" src="media/${n}-hach.webp" alt="" ${i?'loading="lazy"':''}><img class="l-lin" src="media/${n}-linhas.webp" alt="" ${i?'loading="lazy"':''}>`});
+document.querySelectorAll('#cri .cam').forEach((c,i)=>{const n=c.dataset.img;c.innerHTML=`<img class="l-cor" width="1400" height="900" src="media/${n}-cor.webp" alt="" ${i?'loading="lazy"':''}><img class="l-hach" width="1400" height="900" src="media/${n}-hach.webp" alt="" ${i?'loading="lazy"':''}><img class="l-lin" width="1400" height="900" src="media/${n}-linhas.webp" alt="" ${i?'loading="lazy"':''}>`});
 document.querySelectorAll('#cri .inset.zoom').forEach(z=>{z.style.backgroundImage=IMG(z.dataset.img)});
 _s=13;document.querySelectorAll('.wsvg').forEach((s,i)=>{s.innerHTML=`<g class="winds">${wind(7,40,420,i?'#141414':'#141414',.55)}</g>`});
 _s=71;$('#endsky').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#1c1c1c"/>${streaks(1600,1000,60)}</svg>`;
@@ -1355,7 +1370,7 @@ function comicActive(on){
 
 /* ---------- troca de modo ---------- */
 let mode='profissional';
-function setMode(m){
+function setMode(m){const sk=document.querySelector('.skip');if(sk)sk.href=m==='criativo'?'#p0':'#topo';
   mode=m;root.dataset.mode=m;closeModal();pmClose();if(m!=="criativo")sndSet(false);if(m==="profissional"&&window.rvCheck)setTimeout(rvCheck,80);
   try{localStorage.setItem('ajc-mode-v8',m)}catch(e){}
   if(m==='criativo'){buildComic();comicActive(true)}else comicActive(false);
@@ -1438,7 +1453,8 @@ function loop(t){draw(t);requestAnimationFrame(loop)}
 
 /* voltar ao topo */
 const tt=document.getElementById('totop');
-addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>innerHeight*.9),{passive:true});
+/* some no fim da página para não cobrir o contato */
+addEventListener('scroll',()=>{const end=scrollY+innerHeight>document.documentElement.scrollHeight-280;tt.classList.toggle('on',scrollY>innerHeight*.9&&!end)},{passive:true});
 tt.addEventListener('click',()=>{try{scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){scrollTo(0,0)}});
 /* ---------- início ---------- */
 let start='profissional';try{start=localStorage.getItem('ajc-mode-v8')||start}catch(e){}
